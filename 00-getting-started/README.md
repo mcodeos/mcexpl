@@ -4,6 +4,45 @@ This chapter introduces the smallest useful MCode files. Read `001` through
 `004` in order: each example adds one small circuit idea and explains new
 syntax where it first appears.
 
+## Install (three steps, one command each)
+
+1. **Install `mcc`.** Download the release archive for your platform from the
+   repository's release page, then:
+
+   ```bash
+   tar -xzf mcc-<version>.<batch>-<target>.tar.gz
+   cd mcc-<version>.<batch>-<target>
+   ./install.sh   # verifies the shipped checksums first
+   ```
+
+   From source instead: `cargo build --release` in the mcc checkout, then
+   `sudo ln -sf "$(pwd)/target/release/mcc" /usr/local/bin/mcc`. Verify with
+   `command -v mcc`.
+
+2. **Install the `mcode` basic library.** The examples resolve `DC.SRC`,
+   resistors, LEDs and the standard interfaces through it; without it the
+   first check reports unresolved names.
+
+   ```bash
+   git clone <mcode repository> && cd mcode && ./cp.sh
+   # copies the library to ~/.mcode/mcode — the default system root
+   ```
+
+   `~/.mcode` is the data root mcc reads by default. If you keep libraries
+   elsewhere, point `MCC_SYSTEM_ROOT` at the parent directory that contains
+   the `mcode` library. `mcc lib list` shows what is installed;
+   `mcc lib install --from <file>.mcl` adds an archive.
+
+3. **Run the first example.** From this chapter's directory:
+
+   ```bash
+   mcc check 001-power-net.mc     # expect: no errors
+   ```
+
+   Then read on — every example is one small file with its explanation beside
+   it. The [toolchain map](../docs/toolchain/index.md) says what each layer
+   (compiler, libraries, editor extension, workbench) does for you.
+
 Run all commands from the `mc-examples` directory. `MCC_SYSTEM_ROOT` points MCC
 to the parent directory that contains the `mcode` library.
 
