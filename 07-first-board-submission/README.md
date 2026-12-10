@@ -38,6 +38,23 @@ mcc check 07-first-board-submission/071-first-board-submission.mc
 5 V source, a divider that makes a measurement point, a bulk capacitor, and a
 load. It is the shape every board in this tutorial has been building toward.
 
+### Step 2.5 — deliver it: BOM and netlist
+
+A checked design exports the artifacts the next person needs:
+
+```bash
+mcc export bom 071-first-board-submission.mc          # bill of materials (part-numbered rows)
+mcc export netlist 071-first-board-submission.mc -o build/netlist.txt   # what connects to what
+mcc export kicad 071-first-board-submission.mc -o build/board.kicad_net # KiCad netlist
+```
+
+The BOM lists what to buy — rows carry part numbers, and a class without a
+bound part prints an honest "no part number" line instead of inventing one.
+The netlist states what connects to what, and `mcc xcheck` can later compare
+two netlists by connection sets — the round-trip check that keeps a
+hand-edited schematic and the source honest. Deliverables before submissions:
+export is how a finished design leaves your machine.
+
 ### Step 3 — the first board submission
 
 A board that only you can see is a design. A board other people can submit
