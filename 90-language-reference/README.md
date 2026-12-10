@@ -245,3 +245,21 @@ MCC_SYSTEM_ROOT="$(cd .. && pwd)" "$MCC_BIN" --local parse 90-language-reference
 ```
 
 <!-- #endregion _909-cross-file-use -->
+
+<!-- #region _910-units-and-tolerance -->
+### 910 Units and Tolerance Forms
+
+`910-units-and-tolerance.mc` covers the physical-unit suffix families added
+since the canon reached 1.0.0: the force family (`gf` wins the longest-match
+race over the mass gram; ounces spell `ozf` because bare `oz` stays the mass
+family), the torque family (the product form `3mN*m` is one token, never a
+division, and the gram-force centimetre grades `144gf*cm` ride the same
+face), and the two tolerance forms — the prefix window (`±5%`) and the infix
+`nominal ± deviation` shape, which belongs on an attribute row (`force =
+2.1ozf ± 0.7ozf`), not on a `let` binding.
+
+```bash
+mcc check 90-language-reference/910-units-and-tolerance.mc   # 0 errors
+```
+
+<!-- #endregion _910-units-and-tolerance -->
